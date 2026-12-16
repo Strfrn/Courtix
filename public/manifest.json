@@ -1,0 +1,16 @@
+{
+  "name": "Courtix - All-in-One Sports Court Management",
+  "short_name": "Courtix",
+  "description": "Platform All-in-One Sports Court Management berbasis kemitraan dan AI multi-platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1B365D",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
