@@ -1,6 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { COOKIE_NAME, verifyToken } from "@/lib/jwt";
 
+const OWNER_ONLY_PAGE_PREFIXES = [
+  { prefix: "/mitra/finance", key: "finance" },
+  { prefix: "/mitra/ai", key: "ai" },
+  { prefix: "/mitra/events", key: "events" },
+];
+
+const OWNER_ONLY_API_PREFIXES = [
+  "/api/mitra/finance",
+  "/api/mitra/ai",
+  "/api/mitra/events",
+];
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(COOKIE_NAME)?.value;
@@ -16,8 +28,13 @@ export async function middleware(request: NextRequest) {
     if (user.role === "PLAYER") {
       return NextResponse.redirect(new URL("/explore", request.url));
     }
-    if (pathname.startsWith("/mitra/finance") && user.role !== "VENUE_OWNER") {
-      return NextResponse.redirect(new URL("/mitra?denied=finance", request.url));
+    const deniedMatch = OWNER_ONLY_PAGE_PREFIXES.find((r) =>
+      pathname.startsWith(r.prefix)
+    );
+    if (deniedMatch && user.role !== "VENUE_OWNER") {
+      return NextResponse.redirect(
+        new URL(`/mitra?denied=${deniedMatch.key}`, request.url)
+      );
     }
   }
 
@@ -32,14 +49,14 @@ export async function middleware(request: NextRequest) {
         { status: 403 }
       );
     }
-    if (
-      pathname.startsWith("/api/mitra/finance") &&
-      user.role !== "VENUE_OWNER"
-    ) {
+    const isOwnerOnlyApi = OWNER_ONLY_API_PREFIXES.some((p) =>
+      pathname.startsWith(p)
+    );
+    if (isOwnerOnlyApi && user.role !== "VENUE_OWNER") {
       return NextResponse.json(
         {
           error:
-            "Forbidden (RBAC): Laporan Keuangan & Settlement hanya dapat diakses oleh Pemilik Venue.",
+            "Forbidden (RBAC): Fitur ini hanya dapat diakses oleh Pemilik Venue (VENUE_OWNER).",
         },
         { status: 403 }
       );

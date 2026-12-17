@@ -32,15 +32,23 @@ export default async function MitraDashboardPage({
   const grossRevenue = venueBookings.reduce((s, b) => s + b.finalPrice, 0);
   const netSettlement = venueBookings.reduce((s, b) => s + b.netSettlement, 0);
 
+  const deniedLabels: Record<string, string> = {
+    finance: "Keuangan & Settlement",
+    ai: "AI Insights & Dynamic Pricing",
+    events: "Event Mitra",
+  };
+
   return (
     <MitraLayout user={user} venueName={venue.name}>
-      {sp.denied === "finance" && (
+      {sp.denied && (
         <div className="mb-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
           <div className="text-xs sm:text-sm">
             <p className="font-bold">Akses Ditolak oleh Kebijakan RBAC</p>
             <p className="mt-0.5">
-              Akun Anda berperan sebagai <strong>{formatRoleLabel(user.role)}</strong>. Halaman <em>Keuangan & Settlement</em> hanya dapat diakses oleh <strong>Pemilik Venue</strong>.
+              Akun Anda berperan sebagai <strong>{formatRoleLabel(user.role)}</strong>. Halaman{" "}
+              <em>{deniedLabels[sp.denied] || "tersebut"}</em> hanya dapat diakses oleh{" "}
+              <strong>Pemilik Venue</strong>.
             </p>
           </div>
         </div>
@@ -63,13 +71,15 @@ export default async function MitraDashboardPage({
             <ClipboardList className="h-4 w-4" />
             Buka Kasir POS
           </Link>
-          <Link
-            href="/mitra/ai"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
-          >
-            <Sparkles className="h-4 w-4" />
-            AI Insights
-          </Link>
+          {isOwner && (
+            <Link
+              href="/mitra/ai"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+            >
+              <Sparkles className="h-4 w-4" />
+              AI Insights
+            </Link>
+          )}
         </div>
       </div>
 

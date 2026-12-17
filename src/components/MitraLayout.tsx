@@ -35,9 +35,9 @@ export function MitraLayout({
   const navItems = [
     { href: "/mitra", label: "Ringkasan Venue", icon: LayoutDashboard, ownerOnly: false },
     { href: "/mitra/pos", label: "Jadwal & Kasir POS", icon: ClipboardList, ownerOnly: false },
-    { href: "/mitra/ai", label: "AI Dynamic Pricing", icon: Sparkles, ownerOnly: false },
+    { href: "/mitra/ai", label: "AI Dynamic Pricing", icon: Sparkles, ownerOnly: true },
     { href: "/mitra/finance", label: "Keuangan & Settlement", icon: Wallet, ownerOnly: true },
-    { href: "/mitra/events", label: "Event Mitra", icon: Trophy, ownerOnly: false },
+    { href: "/mitra/events", label: "Event Mitra", icon: Trophy, ownerOnly: true },
   ].filter((item) => !item.ownerOnly || isOwner);
 
   async function handleLogout() {
